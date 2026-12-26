@@ -1,0 +1,481 @@
+{
+  "summary": {
+    "model": "phi3:latest",
+    "n": 27,
+    "max_retries": 2,
+    "self_correct": true,
+    "accuracy_first_attempt": 0.5555555555555556,
+    "accuracy_final": 0.6666666666666666,
+    "initial_failures": 6,
+    "recovered": 3,
+    "recovery_rate": 0.5,
+    "avg_attempts": 1.3703703703703705,
+    "avg_seconds": 49.31762962962963,
+    "by_difficulty": {
+      "easy": {
+        "n": 11,
+        "final": 0.9090909090909091,
+        "first": 0.7272727272727273
+      },
+      "medium": {
+        "n": 9,
+        "final": 0.4444444444444444,
+        "first": 0.4444444444444444
+      },
+      "hard": {
+        "n": 7,
+        "final": 0.5714285714285714,
+        "first": 0.42857142857142855
+      }
+    }
+  },
+  "complete": true,
+  "expected_questions": 27,
+  "offset": 0,
+  "dry_run": false,
+  "with_summary": false,
+  "results": [
+    {
+      "id": "q01",
+      "difficulty": "easy",
+      "question": "How many customers are there?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 90.70299999999997,
+      "final_sql": "SELECT COUNT(*) AS NumberOfCustomers FROM Customer;",
+      "error": null
+    },
+    {
+      "id": "q02",
+      "difficulty": "easy",
+      "question": "How many tracks are in the database?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 8.437000000000126,
+      "final_sql": "SELECT COUNT(*) AS NumberOfTracks FROM Track;",
+      "error": null
+    },
+    {
+      "id": "q03",
+      "difficulty": "easy",
+      "question": "List the names of all genres.",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 7.5620000000001255,
+      "final_sql": "SELECT Name FROM Genre;",
+      "error": null
+    },
+    {
+      "id": "q04",
+      "difficulty": "easy",
+      "question": "Which country has the most customers?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 14.062000000000126,
+      "final_sql": "SELECT Country, COUNT(*) AS NumberOfCustomers\nFROM Customer\nGROUP BY Country\nORDER BY NumberOfCustomers DESC\nLIMIT 1;",
+      "error": null
+    },
+    {
+      "id": "q05",
+      "difficulty": "easy",
+      "question": "How many albums does the artist AC/DC have?",
+      "first_correct": false,
+      "final_correct": true,
+      "initial_failure": true,
+      "recovered": true,
+      "attempts": 2,
+      "statuses": [
+        "error",
+        "ok"
+      ],
+      "seconds": 32.781999999999925,
+      "final_sql": "SELECT COUNT(*) AS NumberOfAlbums FROM Album WHERE ArtistId IN (SELECT ArtistId FROM Artist WHERE Name = 'AC/DC');",
+      "error": null
+    },
+    {
+      "id": "q06",
+      "difficulty": "easy",
+      "question": "What is the total revenue across all invoices?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 8.547000000000025,
+      "final_sql": "SELECT SUM(Total) AS TotalRevenue FROM Invoice;",
+      "error": null
+    },
+    {
+      "id": "q07",
+      "difficulty": "easy",
+      "question": "What is the name of the longest track?",
+      "first_correct": false,
+      "final_correct": true,
+      "initial_failure": true,
+      "recovered": true,
+      "attempts": 2,
+      "statuses": [
+        "error",
+        "ok"
+      ],
+      "seconds": 34.625,
+      "final_sql": "WITH LongestTrack AS (\n    SELECT Name, Milliseconds FROM Track\n    ORDER BY Milliseconds DESC\n    LIMIT 1\n)\nSELECT * FROM LongestTrack;",
+      "error": null
+    },
+    {
+      "id": "q08",
+      "difficulty": "easy",
+      "question": "How many employees are there?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 7.3599999999999,
+      "final_sql": "SELECT COUNT(*) AS NumberOfEmployees FROM Employee;",
+      "error": null
+    },
+    {
+      "id": "q09",
+      "difficulty": "easy",
+      "question": "How many invoices were issued in 2023?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 17.42100000000005,
+      "final_sql": "SELECT COUNT(*) AS NumberOfInvoicesIssuedIn2023\n\nFROM Invoice\n\nWHERE strftime('%Y', InvoiceDate) = '2023';",
+      "error": null
+    },
+    {
+      "id": "q10",
+      "difficulty": "easy",
+      "question": "How many tracks are in the Rock genre?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 22.047000000000025,
+      "final_sql": "SELECT COUNT(*) AS NumberOfRockTracks\n\nFROM Track\n\nJOIN Genre ON Track.GenreId = Genre.GenreId\n\nWHERE Genre.Name = 'Rock';",
+      "error": null
+    },
+    {
+      "id": "q11",
+      "difficulty": "easy",
+      "question": "How many albums does the artist Guns N' Roses have?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 24.311999999999898,
+      "final_sql": "SELECT COUNT(DISTINCT Album.AlbumId) AS NumberOfAlbums\nFROM Album\nJOIN Artist ON Album.ArtistId = Artist.ArtistId\nWHERE Artist.Name = 'Guns N''Roses';",
+      "error": null
+    },
+    {
+      "id": "q12",
+      "difficulty": "medium",
+      "question": "What are the titles of the albums by Led Zeppelin?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 21.641000000000076,
+      "final_sql": "SELECT DISTINCT Album.Title\nFROM Album\nJOIN Track ON Album.AlbumId = Track.AlbumId\nJOIN InvoiceLine ON Track.TrackId = InvoiceLine.TrackId\nJOIN Invoice ON InvoiceLine.InvoiceId = Invoice.InvoiceId;",
+      "error": null
+    },
+    {
+      "id": "q13",
+      "difficulty": "medium",
+      "question": "What are the top 10 billing countries by total sales?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 56.625,
+      "final_sql": "WITH Sales AS (\n    SELECT InvoiceLine.InvoiceId, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS TotalSales\n    FROM InvoiceLine\n    JOIN Invoice ON InvoiceLine.InvoiceId = Invoice.InvoiceId\n    GROUP BY InvoiceLine.InvoiceId\n), CountrySales AS (\n    SELECT Customer.Country, SUM(TotalSales) AS SalesAmount\n    FROM Sales\n    JOIN Invoice ON Sales.InvoiceId = Invoice.InvoiceId\n    JOIN Customer ON Invoice.CustomerId = Customer.CustomerId\n    GROUP BY Customer.Country\n)\nSELECT Country, ROUND(SUM(SalesAmount), 2) AS TotalSales\nFROM CountrySales\nGROUP BY Country\nORDER BY TotalSales DESC\nLIMIT 10;",
+      "error": null
+    },
+    {
+      "id": "q14",
+      "difficulty": "medium",
+      "question": "How many tracks does each genre have?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 17.202999999999975,
+      "final_sql": "SELECT Genre.Name, COUNT(Track.GenreId) AS NumberOfTracks\nFROM Track\nJOIN Genre ON Track.GenreId = Genre.GenreId\nGROUP BY Genre.Name;",
+      "error": null
+    },
+    {
+      "id": "q15",
+      "difficulty": "medium",
+      "question": "Which customers have spent more than 40 dollars in total? Give first and last name.",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 26.702999999999975,
+      "final_sql": "SELECT Customer.FirstName, Customer.LastName\nFROM InvoiceLine\nJOIN Invoice ON InvoiceLine.InvoiceId = Invoice.InvoiceId\nJOIN Customer ON Invoice.CustomerId = Customer.CustomerId\nGROUP BY Customer.CustomerId\nHAVING SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) > 40;",
+      "error": null
+    },
+    {
+      "id": "q16",
+      "difficulty": "medium",
+      "question": "What is the average invoice total for each year?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 20.0,
+      "final_sql": "SELECT strftime('%Y', InvoiceDate) AS Year, ROUND(AVG(Total), 2) AS AverageInvoiceTotal\nFROM Invoice\nGROUP BY Year;",
+      "error": null
+    },
+    {
+      "id": "q17",
+      "difficulty": "medium",
+      "question": "What was the total revenue for each month of 2023?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 41.952999999999975,
+      "final_sql": "SELECT strftime('%Y-%m', InvoiceDate) AS Month, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS TotalRevenue\n\nFROM Customer\n\nJOIN Invoice ON Customer.CustomerId = Invoice.CustomerId\n\nJOIN InvoiceLine ON Invoice.InvoiceId = InvoiceLine.InvoiceId\n\nGROUP BY Month\n\nORDER BY Month;",
+      "error": null
+    },
+    {
+      "id": "q18",
+      "difficulty": "medium",
+      "question": "Which employee is the support rep for the most customers? Give their first and last name.",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 43.53099999999995,
+      "final_sql": "WITH CustomerSupportRep AS (\n    SELECT c.CustomerId, e.FirstName, e.LastName\n    FROM Customer c\n    JOIN Employee e ON c.SupportRepId = e.EmployeeId\n)\nSELECT FirstName || ' ' || LastName AS SupportRepFullName, COUNT(*) as NumberOfCustomers\nFROM CustomerSupportRep csr\nGROUP BY FirstName, LastName\nORDER BY NumberOfCustomers DESC\nLIMIT 1;",
+      "error": null
+    },
+    {
+      "id": "q19",
+      "difficulty": "medium",
+      "question": "What is the average track length in minutes for each genre, rounded to 2 decimals?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 52.3119999999999,
+      "final_sql": "WITH GenreTrackLength AS (\n    SELECT G.Name AS Genre, AVG(T.Milliseconds / 1000) AS AvgMinutes\n    FROM Track T\n    JOIN Genre G ON T.GenreId = G.GenreId\n    GROUP BY Genre\n)\nSELECT * FROM GenreTrackLength;",
+      "error": null
+    },
+    {
+      "id": "q20",
+      "difficulty": "medium",
+      "question": "What percentage of total revenue comes from the USA, rounded to 2 decimals?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": true,
+      "recovered": false,
+      "attempts": 3,
+      "statuses": [
+        "error",
+        "error",
+        "error"
+      ],
+      "seconds": 293.3589999999999,
+      "final_sql": "WITH Revenue AS (\n    SELECT SUM(i.Total) as TotalRevenue FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId WHERE strftime('%Z', c.Country) LIKE 'America%' AND NOT strftime('%z', c.Country) IS NULL\n), USARevenue AS (\n    SELECT SUM(il.UnitPrice * il.Quantity) as RevenueFromUSA FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId \n    JOIN Album a ON t.AlbumId = a.AlbumId JOIN Customer c ON i.CustomerId = c.CustomerId WHERE strftime('%Z', c.Country) LIKE 'America%' AND NOT strftime('%z', c.Country) IS NULL AND t.Milliseconds > 0\n), USARevenuePercentage AS (\n    SELECT ROUND((RevenueFromUSA / TotalRevenue * 100), 2) as Percentage FROM Revenue, USARevenue\n)\nSELECT * FROM USARevenuePercentage;",
+      "error": "no such column: i.CustomerId"
+    },
+    {
+      "id": "q21",
+      "difficulty": "hard",
+      "question": "What are the top 3 genres by revenue?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 37.733999999999924,
+      "final_sql": "WITH GenreRevenue AS (\n    SELECT G.Name AS Genre, SUM(IL.UnitPrice * IL.Quantity) AS TotalRevenue\n    FROM Genre G\n    JOIN Track T ON G.GenreId = T.GenreId\n    JOIN InvoiceLine IL ON T.TrackId = IL.TrackId\n    GROUP BY G.Name\n)\nSELECT Genre, ROUND(TotalRevenue, 2) AS Revenue\nFROM GenreRevenue\nORDER BY Revenue DESC\nLIMIT 3;",
+      "error": null
+    },
+    {
+      "id": "q22",
+      "difficulty": "hard",
+      "question": "Who are the top 5 customers by total spending? Give first name, last name and total.",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 36.42099999999982,
+      "final_sql": "WITH CustomerSpending AS (\n    SELECT\n        c.FirstName || ' ' || c.LastName AS FullName,\n        SUM(i.Total) AS TotalSpent\n    FROM\n        Invoice i\n        JOIN Customer c ON i.CustomerId = c.CustomerId\n    GROUP BY\n        c.CustomerId\n)\nSELECT\n    FullName,\n    TotalSpent\nFROM\n    CustomerSpending\nORDER BY\n    TotalSpent DESC\nLIMIT 5;",
+      "error": null
+    },
+    {
+      "id": "q23",
+      "difficulty": "hard",
+      "question": "Which artist has generated the most revenue?",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 45.891000000000076,
+      "final_sql": "WITH Revenue AS (\n    SELECT\n        ArtistId,\n        SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS TotalRevenue\n    FROM\n        Album\n    JOIN Track ON Album.AlbumId = Track.AlbumId\n    JOIN InvoiceLine ON Track.TrackId = InvoiceLine.TrackId\n    GROUP BY ArtistId\n)\nSELECT\n    Artist.Name,\n    ROUND(TotalRevenue, 2) AS RevenueGenerated\nFROM\n    Revenue\nJOIN Artist ON Revenue.ArtistId = Artist.ArtistId\nORDER BY RevenueGenerated DESC\nLIMIT 1;",
+      "error": null
+    },
+    {
+      "id": "q24",
+      "difficulty": "hard",
+      "question": "What are the total sales for each sales support agent? Give the agent's full name.",
+      "first_correct": false,
+      "final_correct": true,
+      "initial_failure": true,
+      "recovered": true,
+      "attempts": 3,
+      "statuses": [
+        "error",
+        "error",
+        "ok"
+      ],
+      "seconds": 128.04700000000003,
+      "final_sql": "SELECT Employee.FirstName || ' ' || Employee.LastName AS FullName, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS TotalSales\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nJOIN Invoice ON Customer.CustomerId = Invoice.CustomerId\nJOIN InvoiceLine ON Invoice.InvoiceId = InvoiceLine.InvoiceId\nGROUP BY FullName\nORDER BY TotalSales DESC;",
+      "error": null
+    },
+    {
+      "id": "q25",
+      "difficulty": "hard",
+      "question": "How many customers have bought tracks from more than 5 different genres?",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": true,
+      "recovered": false,
+      "attempts": 3,
+      "statuses": [
+        "error",
+        "error",
+        "error"
+      ],
+      "seconds": 116.07900000000018,
+      "final_sql": "WITH GenreCount AS (\n    SELECT il.CustomerId, COUNT(DISTINCT t.GenreId) AS UniqueGenres\n    FROM InvoiceLine AS il\n    JOIN Track AS t ON il.TrackId = t.TrackId\n    GROUP BY il.CustomerId\n)\nSELECT COUNT(*) AS CustomersWithMoreThanFiveGenres\nFROM GenreCount\nWHERE UniqueGenres > 5;",
+      "error": "no such column: il.CustomerId"
+    },
+    {
+      "id": "q26",
+      "difficulty": "hard",
+      "question": "Which playlist has the most tracks? Return its name.",
+      "first_correct": false,
+      "final_correct": false,
+      "initial_failure": true,
+      "recovered": false,
+      "attempts": 3,
+      "statuses": [
+        "error",
+        "error",
+        "error"
+      ],
+      "seconds": 110.45299999999997,
+      "final_sql": "WITH PlaylistTrackCount AS (\n    SELECT PT.PlaylistId, COUNT(*) as TrackCount\n    FROM PlaylistTrack PT\n    GROUP BY PT.PlaylistId\n)\nSELECT PL.Name\nFROM Playslists PL\nJOIN PlaylistTrackCount PTC ON PL.PlaylistId = PTC.PlaylistId\nORDER BY PTC.TrackCount DESC\nLIMIT 1;",
+      "error": "no such table: Playslists"
+    },
+    {
+      "id": "q27",
+      "difficulty": "hard",
+      "question": "Which customers are from Brazil? Give first and last name.",
+      "first_correct": true,
+      "final_correct": true,
+      "initial_failure": false,
+      "recovered": false,
+      "attempts": 1,
+      "statuses": [
+        "ok"
+      ],
+      "seconds": 15.766000000000076,
+      "final_sql": "SELECT Customer.FirstName, Customer.LastName\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nWHERE Customer.Country = 'Brazil';",
+      "error": null
+    }
+  ]
+}

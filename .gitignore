@@ -1,0 +1,12 @@
+data/*.sqlite
+eval/results/
+__pycache__/
+.pytest_cache/
+*.pyc
+docs/_frames/
+.venv/
+.env
+.streamlit/secrets.toml
+runtime/
+*.sqlite-wal
+*.sqlite-shm
